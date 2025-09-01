@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foodies - Add to Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+    }
+    header {
+      background: orange;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .menu {
+      width: 90%;
+      margin: 20px auto;
+    }
+    .menu h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .item {
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .item img {
+      width: 100%;
+      border-radius: 10px;
+      height: 150px;
+      object-fit: cover;
+    }
+    .item button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      border: none;
+      background: orange;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .cart {
+      width: 90%;
+      margin: 30px auto;
+      background: #fff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .cart h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .cart table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cart th, .cart td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: center;
+    }
+    .cart button {
+      padding: 5px 10px;
+      background: red;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .total {
+      text-align: right;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>🍴 Foodies Menu</header>
+
+  <!-- Menu Section -->
+  <div class="menu">
+    <h2>Our Full Menu</h2>
+    <div class="items">
+      <div class="item">
+        <img src="https://i.ibb.co/7kjVxVR/pizza.jpg" alt="Pizza">
+        <h3>Margherita Pizza</h3>
+        <p>₹199</p>
+        <button onclick="addToCart('Margherita Pizza', 199)">Order Now</button>
+      </div>
+      <div class="item">
+        <img src="https://i.ibb.co/qp3VdxJ/sandwich.jpg" alt="Sandwich">
+        <h3>Paneer Sandwich</h3>
+        <p>₹120</p>
+        <button onclick="addToCart('Paneer Sandwich', 120)">Order Now</button>
+      </div>
+      <div class="item">
+        <img src="https://i.ibb.co/0mM3WGy/pasta.jpg" alt="Pasta">
+        <h3>White Sauce Pasta</h3>
+        <p>₹140</p>
+        <button onclick="addToCart('White Sauce Pasta', 140)">Order Now</button>
+      </div>
+    </div>
+  </div>
+  <!-- Cart Section -->
+  <div class="cart">
+    <h2>🛒 Your Cart</h2>
+    <table id="cartTable">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price</th>
+          <th>Remove</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="total" id="total">Total: ₹0</div>
+  </div>
+
+  <script>
+    let cart = [];
+
+    function addToCart(item, price) {
+      let found = cart.find(product => product.name === item);
+      if (found) {
+        found.qty++;
+      } else {
+        cart.push({ name: item, price: price, qty: 1 });
+      }
+      displayCart();
+    }
+
+    function removeFromCart(item) {
+      cart = cart.filter(product => product.name !== item);
+      displayCart();
+    }
+
+    function displayCart() {
+      let tableBody = document.querySelector("#cartTable tbody");
+      tableBody.innerHTML = "";
+      let total = 0;
+      cart.forEach(product => {
+        let row = `<tr>
+          <td>${product.name}</td>
+          <td>${product.qty}</td>
+          <td>₹${product.price * product.qty}</td>
+          <td><button onclick="removeFromCart('${product.name}')">X</button></td>
+        </tr>`;
+        tableBody.innerHTML += row;
+        total += product.price * product.qty;
+      });
+      document.getElementById("total").innerText = "Total: ₹" + total;
+    }
+  </script>
+</body>
+</html>
